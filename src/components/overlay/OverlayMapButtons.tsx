@@ -53,7 +53,7 @@ export const OverlayMapButtonsGroup = () => {
     >
       <AnimatedUButton
         layout={LayoutAnimationTransition}
-        className="max-w-lg overflow-hidden shrink"
+        className="max-w-lg shrink overflow-hidden"
         icon="component"
         color="neutral"
         size="lg"
