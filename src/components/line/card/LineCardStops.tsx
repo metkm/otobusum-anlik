@@ -2,7 +2,7 @@ import { AnimatedLegendList } from '@legendapp/list/reanimated'
 import { type LocationObject, getCurrentPositionAsync } from 'expo-location'
 import { Link } from 'expo-router'
 import { t } from 'i18next'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -12,32 +12,23 @@ import { useExpandableCardHeight, useMap } from '@/composables'
 import { useLineBuses, useLineStops } from '@/composables/query'
 import { LayoutAnimationTransition } from '@/constants/animation'
 import { useSettingsStore } from '@/stores'
-import type { Stop } from '@/types/bus'
+import type { BusLocation, Stop } from '@/types/bus'
 import { getClosestPoint } from '@/utils/getClosestPoint'
 
 const StopItem = ({
   item,
   index,
   closestToUser,
+  closestBus,
+  hideMap,
 }: {
   item: Stop
   index: number
   closestToUser?: boolean
+  closestBus?: BusLocation
+  hideMap: boolean
 }) => {
-  const { buses } = useLineBuses()
   const { easeTo } = useMap()
-  const { query: lineStopsQuery } = useLineStops()
-
-  const hideMap = useSettingsStore(useShallow((state) => state.hideMap))
-
-  const closestBus = buses.find((bus) => {
-    if (!lineStopsQuery.data) {
-      return false
-    }
-
-    const closestStop = getClosestPoint(bus, lineStopsQuery.data)
-    return closestStop?.id && closestStop.id === item.id
-  })
 
   const goToBus = () => {
     if (closestBus) {
@@ -119,8 +110,10 @@ const StopItem = ({
 
 export const LineCardStops = () => {
   const showMyLocation = useSettingsStore(useShallow((state) => state.showMyLocation))
+  const hideMap = useSettingsStore(useShallow((state) => state.hideMap))
   const [location, setLocation] = useState<LocationObject>()
   const { query: lineStopsQuery } = useLineStops()
+  const { buses } = useLineBuses()
   const { onScroll } = useExpandableCardHeight()
 
   useEffect(() => {
@@ -135,6 +128,23 @@ export const LineCardStops = () => {
 
     void getCurrentLocation()
   }, [showMyLocation])
+
+  const closestBusByStopId = useMemo(() => {
+    const closestBuses = new Map<number, BusLocation>()
+
+    if (!lineStopsQuery.data) {
+      return closestBuses
+    }
+
+    for (const bus of buses) {
+      const closestStop = getClosestPoint(bus, lineStopsQuery.data)
+      if (closestStop && !closestBuses.has(closestStop.id)) {
+        closestBuses.set(closestStop.id, bus)
+      }
+    }
+
+    return closestBuses
+  }, [buses, lineStopsQuery.data])
 
   if (lineStopsQuery.data && lineStopsQuery.data.length < 1) {
     return (
@@ -168,6 +178,8 @@ export const LineCardStops = () => {
             item={item}
             index={index}
             closestToUser={closestStopToUser && item.id === closestStopToUser.id}
+            closestBus={closestBusByStopId.get(item.id)}
+            hideMap={hideMap}
           />
         )}
         ItemSeparatorComponent={() => (
