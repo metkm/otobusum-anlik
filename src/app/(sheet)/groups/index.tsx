@@ -9,10 +9,10 @@ import Animated from 'react-native-reanimated'
 import { ThemeProvider } from '@/components/provider/ThemeProvider'
 import { UBadge, UButton, UText } from '@/components/u'
 import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGestureHandlerRootView'
-import { useLineGroup } from '@/composables'
 import { EnterScaleIn, ExitScaleOut, LayoutAnimationTransition } from '@/constants/animation'
-import { useTransitStore } from '@/stores'
+import { useFilterStore, useTransitStore } from '@/stores'
 import { type GroupItem, type Group } from '@/stores/groups'
+import { useShallow } from 'zustand/shallow';
 
 const GroupItem = ({ group, selected }: { group: Group; selected?: boolean }) => {
   const { t } = useTranslation()
@@ -98,7 +98,13 @@ export const GroupsScreen = () => {
     type: GroupItem['type']
     code: GroupItem['code']
   }>()
-  const { groups, groupId } = useLineGroup()
+
+  const city = useFilterStore(useShallow((state) => state.city))
+  const groups = useTransitStore(useShallow((state) => state.groups[city]))
+
+  const selectedGroupId = useTransitStore.getState().selectedGroup[city]
+
+  // const { groups, groupId } = useLineGroup()
 
   const scrollableRef = useRef<ScrollViewInstance>(null)
   const navigation = useTrueSheetNavigation()
@@ -159,7 +165,7 @@ export const GroupsScreen = () => {
               <GroupItem
                 key={group.id}
                 group={group}
-                selected={group.id === groupId}
+                selected={group.id === selectedGroupId}
               />
             ))}
           </Animated.View>
