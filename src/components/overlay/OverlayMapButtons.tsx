@@ -53,7 +53,7 @@ export const OverlayMapButtonsGroup = () => {
     >
       <AnimatedUButton
         layout={LayoutAnimationTransition}
-        className="max-w-lg overflow-hidden"
+        className="max-w-lg overflow-hidden shrink"
         icon="component"
         color="neutral"
         size="lg"
@@ -92,7 +92,7 @@ export const OverlayMapButtons = (props: ViewProps) => {
     <AnimatedGestureHandlerRootView
       layout={LayoutAnimationTransition}
       className={cn(
-        'gap-2 flex-wrap p-2 mt-auto',
+        'gap-2 p-2 mt-auto',
         hideMap && 'flex-row',
         mapButtonsPlacement === 'left' ? 'mr-auto items-start' : 'ml-auto items-end justify-end',
       )}
