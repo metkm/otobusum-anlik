@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { type ScrollViewInstance, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 import Animated from 'react-native-reanimated'
+import { useShallow } from 'zustand/shallow'
 
 import { ThemeProvider } from '@/components/provider/ThemeProvider'
 import { UBadge, UButton, UText } from '@/components/u'
@@ -12,7 +13,6 @@ import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGest
 import { EnterScaleIn, ExitScaleOut, LayoutAnimationTransition } from '@/constants/animation'
 import { useFilterStore, useTransitStore } from '@/stores'
 import { type GroupItem, type Group } from '@/stores/groups'
-import { useShallow } from 'zustand/shallow';
 
 const GroupItem = ({ group, selected }: { group: Group; selected?: boolean }) => {
   const { t } = useTranslation()
