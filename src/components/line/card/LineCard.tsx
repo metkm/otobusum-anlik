@@ -8,9 +8,9 @@ import { useSettingsStore } from '@/stores'
 import type { OnLayoutFunction } from '@/types/shared'
 import { cn } from '@/utils/cn'
 
+import { LineCardBottom } from './LineCardBottom'
 import { LineCardMenu } from './LineCardMenu'
 import { LineCardName } from './LineCardName'
-import { LineCardRoutes } from './LineCardRoutes'
 import { LineCardStops } from './LineCardStops'
 
 interface LineCardProps {
@@ -45,7 +45,7 @@ export const LineCard = ({ className, onLayout }: LineCardProps) => {
 
       {(showLineCardStops || hideMap) && <LineCardStops />}
 
-      <LineCardRoutes />
+      <LineCardBottom />
     </Animated.View>
   )
 }

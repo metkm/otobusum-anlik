@@ -1,8 +1,8 @@
 import { LegendList, type LegendListRef } from '@legendapp/list/react-native'
 import type { TrueSheet } from '@lodev09/react-native-true-sheet'
 import { Link } from 'expo-router'
+import { t } from 'i18next'
 import { useRef } from 'react'
-import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
 import { useShallow } from 'zustand/react/shallow'
 
@@ -14,29 +14,18 @@ import { getLatLngBounds } from '@/utils/bounds'
 
 import { LineColorPicker } from '../LineColorPicker'
 
-export const LineCardMenu = () => {
-  const { code } = useGroupItem()
-  const { news } = useLineNews()
-  const { t } = useTranslation()
-  const { fitBounds } = useMap()
-  const { route } = useLineRoutes()
-
-  const toggleLineHidden = useFilterStore(useShallow((state) => state.toggleLineHidden))
-  const isLineHidden = useFilterStore(useShallow((state) => state.hiddenLines.includes(code)))
-  const createTheme = useThemeStore(useShallow((state) => state.createTheme))
-  const cardExpanded = useSettingsStore(useShallow((state) => state.cardExpanded))
+const LineCardMapButtons = () => {
   const hideMap = useSettingsStore(useShallow((state) => state.hideMap))
+  const toggleLineHidden = useFilterStore(useShallow((state) => state.toggleLineHidden))
 
-  const menuSheet = useRef<TrueSheet>(null)
-  const announcementsSheet = useRef<TrueSheet>(null)
-  const scrollableRef = useRef<LegendListRef>(null)
+  const { code } = useGroupItem()
+  const { route } = useLineRoutes()
+  const { fitBounds } = useMap()
 
-  const presentMenu = () => {
-    void menuSheet.current?.present()
-  }
+  const isLineHidden = useFilterStore(useShallow((state) => state.hiddenLines.includes(code)))
 
-  const presentAnnouncements = () => {
-    void announcementsSheet.current?.present()
+  if (hideMap) {
+    return
   }
 
   const zoomToLine = () => {
@@ -52,33 +41,103 @@ export const LineCardMenu = () => {
 
   return (
     <>
-      {!hideMap && (
-        <>
-          <UButton
-            icon="zoom-in"
-            variant="ghost"
-            color="neutral"
-            onPress={zoomToLine}
-            disabled={!route?.path || route.path.length < 1}
-          />
+      <UButton
+        icon="zoom-in"
+        variant="ghost"
+        color="neutral"
+        onPress={zoomToLine}
+        disabled={!route?.path || route.path.length < 1}
+      />
 
-          <UButton
-            icon={isLineHidden ? 'eye-closed' : 'eye'}
-            onPress={() => toggleLineHidden(code)}
-            variant="ghost"
-            color="neutral"
-          />
-        </>
-      )}
+      <UButton
+        icon={isLineHidden ? 'eye-closed' : 'eye'}
+        onPress={() => toggleLineHidden(code)}
+        variant="ghost"
+        color="neutral"
+      />
+    </>
+  )
+}
 
-      {news.length > 0 && (
-        <UButton
+const LineCardNewsButton = () => {
+  const { news } = useLineNews()
+  const announcementsSheet = useRef<TrueSheet>(null)
+  const scrollableRef = useRef<LegendListRef>(null)
+
+  if (news.length < 1) {
+    return
+  }
+
+  return (
+    <>
+      <USheet
+        ref={announcementsSheet}
+        scrollableRef={scrollableRef}
+        detents={['auto']}
+      >
+        <UBadge
+          label={t('news')}
           icon="newspaper"
-          onPress={presentAnnouncements}
           variant="ghost"
           color="neutral"
+          className="mr-auto mb-2 ml-2"
         />
-      )}
+
+        <LegendList
+          ref={scrollableRef}
+          data={news}
+          renderItem={({ item }) => (
+            <View className="flex-col gap-2 p-2">
+              <View className="flex-row items-center gap-2">
+                <UBadge
+                  label={item.HATKODU}
+                  className="self-start"
+                  variant="soft"
+                />
+
+                <UText className="text-muted font-inter-medium text-sm">
+                  {item.GUNCELLEME_SAATI}
+                </UText>
+              </View>
+
+              <UText>{item.MESAJ}</UText>
+            </View>
+          )}
+          keyExtractor={(item) => `${item.HATKODU}-${item.GUNCELLEME_SAATI}-${item.MESAJ}`}
+          className="flex-1"
+          recycleItems
+        />
+      </USheet>
+
+      <UButton
+        icon="newspaper"
+        onPress={() => announcementsSheet.current?.present()}
+        variant="ghost"
+        color="neutral"
+      />
+    </>
+  )
+}
+
+export const LineCardMenu = () => {
+  const { code } = useGroupItem()
+  const { news } = useLineNews()
+
+  const createTheme = useThemeStore(useShallow((state) => state.createTheme))
+  const cardExpanded = useSettingsStore(useShallow((state) => state.cardExpanded))
+  const hideMap = useSettingsStore(useShallow((state) => state.hideMap))
+
+  const menuSheet = useRef<TrueSheet>(null)
+
+  const presentMenu = () => {
+    void menuSheet.current?.present()
+  }
+
+  return (
+    <>
+      {!hideMap && <LineCardMapButtons />}
+
+      {news.length > 0 && <LineCardNewsButton />}
 
       <UButton
         icon="menu"
@@ -86,47 +145,6 @@ export const LineCardMenu = () => {
         variant="ghost"
         color="neutral"
       />
-
-      {news.length > 0 && (
-        <USheet
-          ref={announcementsSheet}
-          scrollableRef={scrollableRef}
-          detents={['auto']}
-        >
-          <UBadge
-            label={t('news')}
-            icon="newspaper"
-            variant="ghost"
-            color="neutral"
-            className="mr-auto mb-2 ml-2"
-          />
-
-          <LegendList
-            ref={scrollableRef}
-            data={news}
-            renderItem={({ item }) => (
-              <View className="flex-col gap-2 p-2">
-                <View className="flex-row items-center gap-2">
-                  <UBadge
-                    label={item.HATKODU}
-                    className="self-start"
-                    variant="soft"
-                  />
-
-                  <UText className="text-muted font-inter-medium text-sm">
-                    {item.GUNCELLEME_SAATI}
-                  </UText>
-                </View>
-
-                <UText>{item.MESAJ}</UText>
-              </View>
-            )}
-            keyExtractor={(item) => `${item.HATKODU}-${item.GUNCELLEME_SAATI}-${item.MESAJ}`}
-            className="flex-1"
-            recycleItems
-          />
-        </USheet>
-      )}
 
       <USheet
         ref={menuSheet}

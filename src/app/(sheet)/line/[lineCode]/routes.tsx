@@ -1,17 +1,20 @@
 import { LegendList, type LegendListRef } from '@legendapp/list/react-native'
 import { TrueSheet } from '@lodev09/react-native-true-sheet'
+import { useTrueSheetNavigation } from '@lodev09/react-native-true-sheet/navigation/expo-router'
+import { useLocalSearchParams } from 'expo-router'
 import { t } from 'i18next'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { View } from 'react-native'
-import Animated from 'react-native-reanimated'
 import { Path, Svg } from 'react-native-svg'
 import { useCSSVariable } from 'uniwind'
-import { useShallow } from 'zustand/react/shallow'
+import { useShallow } from 'zustand/shallow'
 
-import { UBadge, UButton, USheet } from '@/components/u'
+import { ThemeProvider } from '@/components/provider/ThemeProvider'
+import { UBadge, UButton } from '@/components/u'
+import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGestureHandlerRootView'
 import { useGroupItem } from '@/composables'
 import { useLineBuses, useLineRoutes } from '@/composables/query'
-import { LayoutAnimationTransition } from '@/constants/animation'
+import { GroupItemContext } from '@/composables/useGroupItem'
 import { useTransitStore } from '@/stores'
 import type { Route } from '@/types/route'
 import { latLngToSvgPath } from '@/utils/latLngToSvgPath'
@@ -86,15 +89,12 @@ const RouteItem = ({
   )
 }
 
-export const LineCardRoutes = () => {
-  const routeSheet = useRef<TrueSheet>(null)
+const LineRoutes = () => {
+  const { query: routesQuery, routeCode } = useLineRoutes()
+  const { query: busesQuery } = useLineBuses()
+  const navigation = useTrueSheetNavigation()
+
   const scrollableRef = useRef<LegendListRef>(null)
-
-  const changeRouteDirection = useTransitStore(useShallow((state) => state.changeRouteDirection))
-
-  const { code } = useGroupItem()
-  const { query: routesQuery, route, routeCode, otherDirectionRoute } = useLineRoutes()
-  const { buses, query: busesQuery } = useLineBuses()
 
   const busCounts = (busesQuery.data?.data ?? []).reduce<Record<string, number>>((acc, bus) => {
     acc[bus.route_code] = (acc[bus.route_code] ?? 0) + 1
@@ -125,67 +125,50 @@ export const LineCardRoutes = () => {
     return Number(ad) - Number(bd)
   })
 
+  useEffect(() => {
+    navigation.setOptions({ detents: [0.5, 0.8], scrollableRef })
+  }, [navigation])
+
   return (
-    <Animated.View
-      layout={LayoutAnimationTransition}
-      className="flex-row items-center gap-2 p-2"
-    >
-      <UBadge
-        icon="bus-front"
-        label={buses.length.toString()}
-        variant="soft"
-      />
-
-      <UButton
-        icon="repeat"
-        variant="soft"
-        disabled={otherDirectionRoute === undefined}
-        onPress={() => {
-          changeRouteDirection(code)
-        }}
-      />
-
-      <UButton
-        label={route?.name || routeCode}
-        variant="soft"
-        icon="route"
-        onPress={() => void routeSheet.current?.present()}
-        disabled={routesQuery.isError}
-        block
-        className="shrink grow"
-        loading={routesQuery.isFetching}
-      />
-
-      {routesQuery.data && (
-        <USheet
-          ref={routeSheet}
-          scrollableRef={scrollableRef}
-        >
-          <UBadge
-            label={t('routes')}
-            icon="route"
-            variant="ghost"
-            className="mr-auto mb-2 ml-2"
-          />
-
-          <LegendList
-            ref={scrollableRef}
-            data={sortedRoutes}
-            renderItem={({ item }) => (
-              <RouteItem
-                isSelected={routeCode === item.code}
-                item={item}
-                busCount={busCounts[item.code] ?? 0}
-              />
-            )}
-            extraData={routeCode}
-            keyExtractor={(item) => item.id.toString()}
-            contentContainerClassName="px-2"
-            getFixedItemSize={() => 72}
-            recycleItems
-          />
-        </USheet>
+    <LegendList
+      ref={scrollableRef}
+      data={sortedRoutes}
+      renderItem={({ item }) => (
+        <RouteItem
+          isSelected={routeCode === item.code}
+          item={item}
+          busCount={busCounts[item.code] ?? 0}
+        />
       )}
-    </Animated.View>
+      extraData={routeCode}
+      keyExtractor={(item) => item.id.toString()}
+      ListHeaderComponent={
+        <UBadge
+          label={t('routes')}
+          icon="route"
+          variant="ghost"
+          className="mr-auto mb-2"
+        />
+      }
+      contentContainerClassName="px-2 pt-9"
+      getFixedItemSize={() => 72}
+      recycleItems
+    />
   )
 }
+
+const LineRoutesScreen = () => {
+  const { lineCode } = useLocalSearchParams<{ lineCode: string }>()
+
+  return (
+    <ThemeProvider value={lineCode}>
+      <GroupItemContext value={lineCode}>
+        <UNativeGestureHandlerRootView>
+          <LineRoutes />
+        </UNativeGestureHandlerRootView>
+      </GroupItemContext>
+    </ThemeProvider>
+  )
+}
+
+export default LineRoutesScreen
