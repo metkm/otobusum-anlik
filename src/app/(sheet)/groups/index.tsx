@@ -13,7 +13,7 @@ import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGest
 import { EnterScaleIn, ExitScaleOut, LayoutAnimationTransition } from '@/constants/animation'
 import { useFilterStore, useTransitStore } from '@/stores'
 import { type GroupItem, type Group } from '@/stores/groups'
-import type { City } from '@/types/city';
+import type { City } from '@/types/city'
 
 const GroupItem = ({ group, selected }: { group: Group; selected?: boolean }) => {
   const { t } = useTranslation()
