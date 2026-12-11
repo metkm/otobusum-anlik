@@ -13,6 +13,7 @@ import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGest
 import { EnterScaleIn, ExitScaleOut, LayoutAnimationTransition } from '@/constants/animation'
 import { useFilterStore, useTransitStore } from '@/stores'
 import { type GroupItem, type Group } from '@/stores/groups'
+import type { City } from '@/types/city';
 
 const GroupItem = ({ group, selected }: { group: Group; selected?: boolean }) => {
   const { t } = useTranslation()
@@ -92,6 +93,9 @@ const GroupItem = ({ group, selected }: { group: Group; selected?: boolean }) =>
   )
 }
 
+// making react compiler happy
+const getSelectedGroupId = (city: City) => useTransitStore.getState().selectedGroup[city]
+
 export const GroupsScreen = () => {
   const { t } = useTranslation()
   const { code, type } = useLocalSearchParams<{
@@ -102,9 +106,7 @@ export const GroupsScreen = () => {
   const city = useFilterStore(useShallow((state) => state.city))
   const groups = useTransitStore(useShallow((state) => state.groups[city]))
 
-  const selectedGroupId = useTransitStore.getState().selectedGroup[city]
-
-  // const { groups, groupId } = useLineGroup()
+  const selectedGroupId = getSelectedGroupId(city)
 
   const scrollableRef = useRef<ScrollViewInstance>(null)
   const navigation = useTrueSheetNavigation()
