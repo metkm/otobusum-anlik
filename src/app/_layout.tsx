@@ -76,10 +76,13 @@ const RootContent = () => {
 
               <Sheet.Screen name="(sheet)/bus-info/[doorNo]" />
               <Sheet.Screen name="(sheet)/stop/[stopCode]" />
+
               <Sheet.Screen
                 name="(sheet)/markers/nearby"
                 options={{ detents: [0.5, 0.8], dimmed: false }}
               />
+
+              <Sheet.Screen name="(sheet)/line/[lineCode]/routes" options={{detents: [0.5, 0.8]}} />
             </Sheet>
           </MapProvider>
         </CarouselProvider>

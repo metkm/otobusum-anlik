@@ -126,7 +126,7 @@ const LineRoutes = () => {
   })
 
   useEffect(() => {
-    navigation.setOptions({ detents: [0.5, 0.8], scrollableRef })
+    navigation.setOptions({ scrollableRef })
   }, [navigation])
 
   return (

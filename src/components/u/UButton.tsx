@@ -1,4 +1,3 @@
-import { type Href } from 'expo-router'
 import { createContext, use, type ComponentProps } from 'react'
 import { Touchable } from 'react-native-gesture-handler'
 import { type VariantProps } from 'tailwind-variants'
@@ -157,7 +156,6 @@ interface UButtonProps extends VariantProps<typeof ui>, TouchableProps {
   label?: string
   icon?: IconName
   trailingIcon?: IconName
-  to?: Href
   disabled?: boolean
   loading?: boolean
 }
