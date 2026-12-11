@@ -17,32 +17,37 @@ interface GroupCardItemsProps {
   shouldGrow?: boolean
 }
 
+const EMPTY_ITEMS: GroupItem[] = []
+
+const keyExtractor = (item: GroupItem) => item.code
+
+const renderItem: CarouselRenderItem<GroupItem> = ({ item }, onLayout) => {
+  if (item.type === 'stop') {
+    return (
+      <GroupItemContext value={item.code}>
+        <StopCard onLayout={onLayout} />
+      </GroupItemContext>
+    )
+  }
+
+  return (
+    <GroupItemContext value={item.code}>
+      <ThemeProvider>
+        <LineCard onLayout={onLayout} />
+      </ThemeProvider>
+    </GroupItemContext>
+  )
+}
+
 export const GroupCardItems = ({ filter, drawDistance, shouldGrow }: GroupCardItemsProps) => {
   const { group } = useLineGroup()
   const { onLayout } = useMapPadding('overlayGroupItems', 'bottom')
 
-  const items = (filter ? group?.items.filter((item) => item.type === filter) : group?.items) ?? []
+  const items =
+    (filter ? group?.items.filter((item) => item.type === filter) : group?.items) ?? EMPTY_ITEMS
 
   const cardWidthModifier = items.length > 1 ? 0.94 : 1
   const cardWidth = Dimensions.get('window').width * cardWidthModifier - 16
-
-  const renderItem: CarouselRenderItem<GroupItem> = ({ item }, onLayout) => {
-    if (item.type === 'stop') {
-      return (
-        <GroupItemContext value={item.code}>
-          <StopCard onLayout={onLayout} />
-        </GroupItemContext>
-      )
-    }
-
-    return (
-      <GroupItemContext value={item.code}>
-        <ThemeProvider>
-          <LineCard onLayout={onLayout} />
-        </ThemeProvider>
-      </GroupItemContext>
-    )
-  }
 
   const growClass = shouldGrow ? 'flex-1' : undefined
 
@@ -50,9 +55,9 @@ export const GroupCardItems = ({ filter, drawDistance, shouldGrow }: GroupCardIt
     <CarouselCardHeightProvider>
       <UCarousel
         onLayout={onLayout}
-        data={items ?? []}
+        data={items}
         renderItem={renderItem}
-        keyExtractor={(item) => item.code}
+        keyExtractor={keyExtractor}
         getFixedItemSize={() => cardWidth}
         ui={{
           container: growClass,
