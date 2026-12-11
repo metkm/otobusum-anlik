@@ -18,6 +18,7 @@ web-build/
 
 # because of not pushing the key to github
 android
+ios
 
 # Metro
 .metro-health-check*
