@@ -1,4 +1,3 @@
-import { LegendList } from '@legendapp/list/react-native'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { View } from 'react-native'
@@ -14,7 +13,7 @@ import { cn } from '@/utils/cn'
 import { groupDeparturesByHour } from '@/utils/groupDepartures'
 import { toAscii } from '@/utils/toAscii'
 
-import { UBadge } from '../u'
+import { UBadge, ULegendList } from '../u'
 import { SkeletonTimetable } from '../u/skeleton/SkeletonTimetable'
 import { UButton } from '../u/UButton'
 import { UEmpty } from '../u/UEmpty'
@@ -194,7 +193,7 @@ export const LineTimetable = ({ className, onLayout }: LineTimetableProps) => {
         query={lineTimetableQuery}
         fetching={() => <SkeletonTimetable />}
       >
-        <LegendList
+        <ULegendList
           data={hourEntries}
           renderItem={({ item: [hour, minutes], index }) => (
             <View

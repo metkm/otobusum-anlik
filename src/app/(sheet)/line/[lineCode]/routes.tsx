@@ -1,4 +1,4 @@
-import { LegendList, type LegendListRef } from '@legendapp/list/react-native'
+import { type LegendListRef } from '@legendapp/list/react-native'
 import { TrueSheet } from '@lodev09/react-native-true-sheet'
 import { useTrueSheetNavigation } from '@lodev09/react-native-true-sheet/navigation/expo-router'
 import { useLocalSearchParams } from 'expo-router'
@@ -10,7 +10,7 @@ import { useCSSVariable } from 'uniwind'
 import { useShallow } from 'zustand/shallow'
 
 import { ThemeProvider } from '@/components/provider/ThemeProvider'
-import { UBadge, UButton } from '@/components/u'
+import { UBadge, UButton, ULegendList } from '@/components/u'
 import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGestureHandlerRootView'
 import { useGroupItem } from '@/composables'
 import { useLineBuses, useLineRoutes } from '@/composables/query'
@@ -130,7 +130,7 @@ const LineRoutes = () => {
   }, [navigation])
 
   return (
-    <LegendList
+    <ULegendList
       ref={scrollableRef}
       data={sortedRoutes}
       renderItem={({ item }) => (
@@ -151,7 +151,6 @@ const LineRoutes = () => {
         />
       }
       contentContainerClassName="px-2 pt-9"
-      contentContainerStyle={{ paddingTop: 36 }}
       getFixedItemSize={() => 72}
       recycleItems
     />

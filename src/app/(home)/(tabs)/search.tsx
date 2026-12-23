@@ -1,4 +1,3 @@
-import { LegendList } from '@legendapp/list/react-native'
 import { Link, router } from 'expo-router'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -8,7 +7,7 @@ import { useShallow } from 'zustand/react/shallow'
 
 import { queryClient } from '@/api/client'
 import { ThemeProvider } from '@/components/provider/ThemeProvider'
-import { UBadge, UButton, UEmpty, UInput, UQueryState, UText } from '@/components/u'
+import { UBadge, UButton, UEmpty, UInput, ULegendList, UQueryState, UText } from '@/components/u'
 import { useMap } from '@/composables'
 import {
   busesQueryOptions,
@@ -187,7 +186,7 @@ export const SearchScreen = () => {
             className="m-2 grow"
           />
         ) : (
-          <LegendList
+          <ULegendList
             data={results}
             renderItem={({ item }) => {
               if (isStop(item)) {
@@ -204,8 +203,7 @@ export const SearchScreen = () => {
             }}
             keyExtractor={(item) => item.id.toString()}
             className="flex-1"
-            contentContainerStyle={{ gap: 8, padding: 8 }}
-            contentContainerClassName="pb-nav-offset-2"
+            contentContainerClassName="pb-nav-offset-2 p-2 gap-2"
             recycleItems
           />
         )}

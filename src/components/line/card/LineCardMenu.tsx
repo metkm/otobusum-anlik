@@ -1,4 +1,4 @@
-import { LegendList, type LegendListRef } from '@legendapp/list/react-native'
+import { type LegendListRef } from '@legendapp/list/react-native'
 import type { TrueSheet } from '@lodev09/react-native-true-sheet'
 import { Link } from 'expo-router'
 import { t } from 'i18next'
@@ -6,7 +6,7 @@ import { useRef } from 'react'
 import { View } from 'react-native'
 import { useShallow } from 'zustand/react/shallow'
 
-import { UButton, USheet, UText, UBadge } from '@/components/u'
+import { UButton, USheet, UText, UBadge, ULegendList } from '@/components/u'
 import { useMap, useGroupItem } from '@/composables'
 import { useLineRoutes, useLineNews } from '@/composables/query'
 import { useFilterStore, useSettingsStore, useThemeStore, useTransitStore } from '@/stores'
@@ -83,7 +83,7 @@ const LineCardNewsButton = () => {
           className="mr-auto mb-2 ml-2"
         />
 
-        <LegendList
+        <ULegendList
           ref={scrollableRef}
           data={news}
           renderItem={({ item }) => (
