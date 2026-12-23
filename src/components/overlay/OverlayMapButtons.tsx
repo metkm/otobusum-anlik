@@ -92,7 +92,7 @@ export const OverlayMapButtons = (props: ViewProps) => {
     <AnimatedGestureHandlerRootView
       layout={LayoutAnimationTransition}
       className={cn(
-        'gap-2 p-2 mt-auto',
+        'gap-2 mt-auto mr-2',
         hideMap && 'flex-row',
         mapButtonsPlacement === 'left' ? 'mr-auto items-start' : 'ml-auto items-end justify-end',
       )}

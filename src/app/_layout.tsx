@@ -63,15 +63,13 @@ const RootContent = () => {
             <Sheet
               screenOptions={{
                 backgroundColor,
+                detents: [0.5, 0.8],
                 style: { flex: 1 },
               }}
             >
               <Sheet.Screen name="(home)/(tabs)" />
 
-              <Sheet.Screen
-                name="(sheet)/groups/index"
-                options={{ detents: ['auto'] }}
-              />
+              <Sheet.Screen name="(sheet)/groups/index" />
               <Sheet.Screen
                 name="(sheet)/groups/[groupId]"
                 options={{ detents: ['auto'] }}
@@ -82,13 +80,10 @@ const RootContent = () => {
 
               <Sheet.Screen
                 name="(sheet)/markers/nearby"
-                options={{ detents: [0.5, 0.8], dimmed: false }}
+                options={{ dimmed: false }}
               />
 
-              <Sheet.Screen
-                name="(sheet)/line/[lineCode]/routes"
-                options={{ detents: [0.5, 0.8] }}
-              />
+              <Sheet.Screen name="(sheet)/line/[lineCode]/routes" />
             </Sheet>
           </MapProvider>
         </CarouselProvider>

@@ -169,7 +169,7 @@ export const GroupIdScreen = () => {
             title={t('emptyGroup')}
             icon="bus-front"
           >
-            <UNativeGestureHandlerRootView>
+            <UNativeGestureHandlerRootView className="shrink-0">
               <Link
                 href={{ pathname: '/search' }}
                 asChild

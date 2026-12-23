@@ -15,7 +15,10 @@ export const Overlay = ({ className, ...props }: ViewProps) => {
     <Animated.View
       entering={FadeIn}
       exiting={FadeOut}
-      className={cn('absolute inset-0 pt-safe px-safe pb-nav-offset-2 overflow-hidden', className)}
+      className={cn(
+        'absolute inset-0 pt-safe px-safe pb-nav-offset-2 overflow-hidden gap-2',
+        className,
+      )}
       pointerEvents="box-none"
       {...props}
     />

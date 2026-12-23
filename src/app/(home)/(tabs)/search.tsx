@@ -203,7 +203,8 @@ export const SearchScreen = () => {
             }}
             keyExtractor={(item) => item.id.toString()}
             className="flex-1"
-            contentContainerClassName="pb-nav-offset-2 p-2 gap-2"
+            contentContainerClassName="pb-nav-offset-2 p-2"
+            contentContainerStyle={{ gap: 8 }}
             recycleItems
           />
         )}

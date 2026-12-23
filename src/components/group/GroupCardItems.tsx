@@ -46,6 +46,10 @@ export const GroupCardItems = ({ filter, drawDistance, shouldGrow }: GroupCardIt
   const items =
     (filter ? group?.items.filter((item) => item.type === filter) : group?.items) ?? EMPTY_ITEMS
 
+  if (items.length < 1) {
+    return
+  }
+
   const cardWidthModifier = items.length > 1 ? 0.94 : 1
   const cardWidth = Dimensions.get('window').width * cardWidthModifier - 16
 
