@@ -16,10 +16,13 @@ import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGest
 import { useColorScheme } from '@/composables'
 import { useSettingsStore } from '@/stores'
 import i18n from '@/translations/i18n'
+import { enableFreeze } from 'react-native-screens';
 
 export const unstable_settings = {
   anchor: '(home)/(tabs)',
 }
+
+enableFreeze(true)
 
 // to make react compiler happy
 const setUniwindTheme = () => {
