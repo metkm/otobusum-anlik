@@ -7,6 +7,7 @@ import { type Theme } from 'expo-router/react-navigation'
 import { StatusBar } from 'expo-status-bar'
 import { I18nextProvider } from 'react-i18next'
 import { SafeAreaListener } from 'react-native-safe-area-context'
+import { enableFreeze } from 'react-native-screens'
 import { Uniwind, useCSSVariable } from 'uniwind'
 
 import { persister, queryClient } from '@/api/client'
@@ -16,7 +17,6 @@ import { UNativeGestureHandlerRootView } from '@/components/u/native/UNativeGest
 import { useColorScheme } from '@/composables'
 import { useSettingsStore } from '@/stores'
 import i18n from '@/translations/i18n'
-import { enableFreeze } from 'react-native-screens';
 
 export const unstable_settings = {
   anchor: '(home)/(tabs)',
