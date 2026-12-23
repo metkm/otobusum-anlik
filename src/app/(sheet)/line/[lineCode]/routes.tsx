@@ -151,6 +151,7 @@ const LineRoutes = () => {
         />
       }
       contentContainerClassName="px-2 pt-9"
+      contentContainerStyle={{ paddingTop: 36 }}
       getFixedItemSize={() => 72}
       recycleItems
     />
