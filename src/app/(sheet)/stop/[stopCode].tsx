@@ -56,7 +56,7 @@ export const StopScreen = () => {
     <ScrollView
       ref={scrollableRef}
       className="flex-1"
-      contentContainerClassName="p-2 gap-2"
+      contentContainerClassName="p-2 gap-2 grow"
     >
       <UQueryState
         query={stopQuery}
